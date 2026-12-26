@@ -1,0 +1,1382 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSafe Edu | Belajar Aman di Internet</title>
+
+<style>
+:root {
+  --bg: #08111f;
+  --panel: #111e30;
+  --panel2: #172840;
+  --primary: #22d3ee;
+  --green: #34d399;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #26384e;
+  --red: #fb7185;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #0d192a;
+  border-right: 1px solid var(--border);
+  padding: 25px 16px;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--primary);
+  margin: 5px 10px 35px;
+}
+
+.logo span {
+  color: white;
+}
+
+.menu-title {
+  color: var(--muted);
+  font-size: 11px;
+  margin: 20px 10px 12px;
+  letter-spacing: 1px;
+}
+
+.nav-btn {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 7px;
+  text-align: left;
+  color: #cbd5e1;
+  background: transparent;
+  border-radius: 9px;
+  transition: .2s;
+}
+
+.nav-btn:hover, .nav-btn.active {
+  background: #193047;
+  color: var(--primary);
+}
+
+.main {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+  padding: 28px 35px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 12px;
+}
+
+.topbar small {
+  color: var(--muted);
+}
+
+.user-pill {
+  background: var(--panel);
+  padding: 10px 15px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  background: linear-gradient(120deg, #12334a, #14243e);
+  border: 1px solid #24506a;
+  border-radius: 18px;
+  padding: 42px;
+  margin-bottom: 25px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #cbd5e1;
+  max-width: 650px;
+  line-height: 1.7;
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: #06202a;
+  padding: 12px 19px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-top: 22px;
+}
+
+.primary-btn:hover {
+  opacity: .85;
+}
+
+.secondary-btn {
+  background: #263b52;
+  color: white;
+  padding: 11px 17px;
+  border-radius: 8px;
+  margin-top: 15px;
+}
+
+.section-title {
+  margin: 30px 0 17px;
+}
+
+.section-title h2 {
+  font-size: 21px;
+  margin-bottom: 7px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 17px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 21px;
+}
+
+.card-icon {
+  font-size: 30px;
+  margin-bottom: 14px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.card .status {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.progress-box {
+  margin-top: 25px;
+}
+
+.progress-track {
+  height: 11px;
+  background: #26384e;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 13px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--green));
+  transition: width .3s;
+}
+
+.progress-number {
+  color: var(--primary);
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.topic-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.topic-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.topic-card h3 {
+  margin-bottom: 9px;
+}
+
+.topic-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.topic-card button {
+  background: #16465b;
+  color: var(--primary);
+  padding: 10px 14px;
+  border-radius: 7px;
+  margin-top: 15px;
+}
+
+.topic-card.completed {
+  border-color: #26765d;
+}
+
+.done-label {
+  color: var(--green);
+  font-size: 12px;
+  margin-top: 12px;
+  display: block;
+}
+
+.tips-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 15px;
+}
+
+.tip {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.tip h3 {
+  margin-bottom: 9px;
+}
+
+.tip p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.quiz-card {
+  max-width: 750px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--primary);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.question {
+  font-size: 19px;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #1b2c41;
+  border: 1px solid #30465f;
+  color: white;
+  border-radius: 9px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--primary);
+}
+
+.answer.correct {
+  background: #123c34;
+  border-color: var(--green);
+}
+
+.answer.wrong {
+  background: #47242e;
+  border-color: var(--red);
+}
+
+.answer:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.feedback {
+  margin-top: 15px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.result {
+  text-align: center;
+  padding: 25px;
+}
+
+.result h2 {
+  margin-bottom: 15px;
+}
+
+.score {
+  color: var(--green);
+  font-size: 48px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+.profile-input {
+  width: 100%;
+  max-width: 400px;
+  background: #1b2c41;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px;
+  color: white;
+  margin-top: 10px;
+}
+
+.lesson-content {
+  max-width: 850px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 27px;
+}
+
+.lesson-content h2 {
+  margin: 20px 0 10px;
+  color: var(--primary);
+}
+
+.lesson-content p, .lesson-content li {
+  color: #cbd5e1;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.lesson-content ul {
+  padding-left: 22px;
+}
+
+.lesson-content .primary-btn {
+  margin-top: 25px;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 15px 0;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 35px 0 15px;
+  font-size: 12px;
+}
+
+@media(max-width: 760px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 13px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    margin: 5px 8px 15px;
+  }
+
+  .menu-title {
+    display: none;
+  }
+
+  .nav-btn {
+    display: inline-block;
+    width: auto;
+    padding: 9px 11px;
+    margin: 2px;
+    font-size: 12px;
+  }
+
+  .layout {
+    display: block;
+  }
+
+  .main {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px 15px;
+  }
+
+  .hero {
+    padding: 25px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">🛡️ Cyber<span>Safe Edu</span></div>
+
+  <div class="menu-title">MENU UTAMA</div>
+
+  <button class="nav-btn active" data-page="dashboard">⌂ Dashboard</button>
+  <button class="nav-btn" data-page="materi">▤ Materi Edukasi</button>
+  <button class="nav-btn" data-page="tips">✦ Tips Keamanan</button>
+  <button class="nav-btn" data-page="kuis">✓ Kuis Cybersecurity</button>
+  <button class="nav-btn" data-page="progress">◉ Progress Belajar</button>
+  <button class="nav-btn" data-page="profil">👤 Profil</button>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div>
+    <h2 id="pageHeading">Dashboard</h2>
+    <small>Cybersecurity Learning Platform</small>
+  </div>
+  <div class="user-pill">👤 <span id="topName">Pengguna</span></div>
+</header>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+  <div class="hero">
+    <div class="eyebrow">CYBERSECURITY LEARNING PLATFORM</div>
+    <h1>Belajar Aman,<br>Berinternet Nyaman.</h1>
+    <p>
+      Kenali berbagai ancaman digital dan pelajari cara melindungi
+      data pribadi melalui pembelajaran keamanan siber yang mudah dipahami.
+    </p>
+    <button class="primary-btn" onclick="showPage('materi')">
+      Mulai Belajar →
+    </button>
+  </div>
+
+  <div class="section-title">
+    <h2>Jelajahi Pembelajaran</h2>
+    <p>Pilih topik untuk mulai meningkatkan pengetahuan keamanan digital.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">🎣</div>
+      <h3>Phishing</h3>
+      <p>Kenali pesan dan tautan palsu yang berusaha mencuri informasi.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🦠</div>
+      <h3>Malware</h3>
+      <p>Pahami perangkat lunak berbahaya dan cara menghindarinya.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <h3>Keamanan Password</h3>
+      <p>Pelajari cara membuat dan menjaga kata sandi yang kuat.</p>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Progress Belajar</h2>
+    <p>Perkembangan pembelajaran yang sudah kamu selesaikan.</p>
+  </div>
+
+  <div class="card progress-box">
+    <div class="progress-number" id="dashboardPercent">0%</div>
+    <div class="progress-track">
+      <div class="progress-fill" id="dashboardBar"></div>
+    </div>
+    <p id="dashboardProgressText">0 dari 6 materi telah selesai dipelajari.</p>
+    <button class="secondary-btn" onclick="showPage('progress')">
+      Lihat Progress →
+    </button>
+  </div>
+</section>
+
+<!-- MATERI -->
+<section class="page" id="materi">
+  <div class="section-title">
+    <h2>Materi Edukasi</h2>
+    <p>Pelajari enam materi dasar keamanan siber berikut.</p>
+  </div>
+
+  <div class="topic-list" id="topicList"></div>
+</section>
+
+<!-- DETAIL MATERI -->
+<section class="page" id="detailMateri">
+  <div class="section-title">
+    <h2>Materi Pembelajaran</h2>
+    <p>Baca dan pahami pembahasan berikut sampai selesai.</p>
+  </div>
+  <div id="lessonDetail" class="lesson-content"></div>
+</section>
+
+<!-- TIPS -->
+<section class="page" id="tips">
+  <div class="section-title">
+    <h2>Tips Keamanan Digital</h2>
+    <p>Kebiasaan sederhana untuk menjaga keamanan saat beraktivitas di internet.</p>
+  </div>
+
+  <div class="tips-list">
+    <div class="tip">
+      <h3>🔑 Gunakan Password Kuat</h3>
+      <p>Buat kata sandi panjang dan unik untuk setiap akun. Hindari menggunakan tanggal lahir atau nama pribadi.</p>
+    </div>
+
+    <div class="tip">
+      <h3>🔗 Periksa Tautan</h3>
+      <p>Jangan terburu-buru membuka link. Periksa alamat situs dan identitas pengirimnya.</p>
+    </div>
+
+    <div class="tip">
+      <h3>📲 Aktifkan 2FA</h3>
+      <p>Gunakan autentikasi dua faktor untuk menambah lapisan perlindungan akun.</p>
+    </div>
+
+    <div class="tip">
+      <h3>🧾 Lindungi Data Pribadi</h3>
+      <p>Jangan membagikan NIK, OTP, PIN, alamat, atau informasi sensitif sembarangan.</p>
+    </div>
+
+    <div class="tip">
+      <h3>⬆️ Perbarui Perangkat</h3>
+      <p>Pasang pembaruan sistem dan aplikasi dari sumber resmi untuk memperbaiki celah keamanan.</p>
+    </div>
+
+    <div class="tip">
+      <h3>📶 Waspada Wi-Fi Publik</h3>
+      <p>Hindari transaksi sensitif melalui jaringan Wi-Fi publik yang tidak tepercaya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KUIS -->
+<section class="page" id="kuis">
+  <div class="section-title">
+    <h2>Kuis Cybersecurity</h2>
+    <p>Jawab 10 pertanyaan untuk menguji pemahamanmu tentang keamanan siber.</p>
+  </div>
+
+  <div class="quiz-card" id="quizContainer"></div>
+</section>
+
+<!-- PROGRESS -->
+<section class="page" id="progress">
+  <div class="section-title">
+    <h2>Progress Belajar</h2>
+    <p>Berikut adalah perkembangan belajar berdasarkan materi yang benar-benar sudah kamu selesaikan.</p>
+  </div>
+
+  <div class="card">
+    <p class="progress-number" id="progressPercent">0%</p>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <p id="progressDescription">0 dari 6 materi selesai.</p>
+  </div>
+
+  <div class="section-title">
+    <h2>Status Materi</h2>
+    <p>Setiap materi akan berubah menjadi selesai setelah kamu menekan tombol selesai membaca.</p>
+  </div>
+
+  <div class="grid" id="progressMaterials"></div>
+
+  <div class="section-title">
+    <h2>Hasil Kuis</h2>
+  </div>
+
+  <div class="card">
+    <h3>Skor Terbaik</h3>
+    <div class="progress-number" id="bestScore">Belum ada</div>
+    <p id="quizStatus">Kamu belum menyelesaikan kuis.</p>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section class="page" id="profil">
+  <div class="section-title">
+    <h2>Profil Pengguna</h2>
+    <p>Atur nama pengguna dan lihat ringkasan aktivitas belajarmu.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-icon">👤</div>
+    <h3>Informasi Pengguna</h3>
+    <p>Masukkan nama yang ingin ditampilkan pada aplikasi.</p>
+    <input class="profile-input" id="nameInput" type="text" placeholder="Masukkan nama pengguna">
+    <br>
+    <button class="primary-btn" onclick="saveName()">Simpan Nama</button>
+  </div>
+
+  <div class="section-title">
+    <h2>Ringkasan Aktivitas</h2>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>📚 Materi Selesai</h3>
+      <div class="progress-number" id="profileMaterials">0/6</div>
+    </div>
+    <div class="card">
+      <h3>🏆 Skor Kuis Terbaik</h3>
+      <div class="progress-number" id="profileScore">—</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 CyberSafe Edu | Belajar Aman, Berinternet Nyaman.
+</footer>
+
+</main>
+</div>
+
+<script>
+// ======================================
+// DATA MATERI
+// ======================================
+
+const materials = [
+{
+  id: "phishing",
+  icon: "🎣",
+  title: "Phishing",
+  description: "Pengertian, cara kerja, ciri-ciri, dampak, dan pencegahan phishing.",
+  content: `
+    <h2>1. Pengertian Phishing</h2>
+    <p>Phishing adalah tindakan penipuan digital yang dilakukan dengan menyamar sebagai pihak terpercaya untuk memperoleh informasi pribadi korban, seperti username, password, PIN, dan kode OTP.</p>
+
+    <h2>2. Cara Kerja Phishing</h2>
+    <p>Pelaku biasanya mengirimkan pesan melalui email, SMS, atau media sosial. Pesan tersebut berisi tautan menuju situs palsu yang dibuat menyerupai situs asli.</p>
+
+    <h2>3. Ciri-ciri Phishing</h2>
+    <ul>
+      <li>Pesan mengandung ancaman atau rasa mendesak.</li>
+      <li>Tautan memiliki alamat situs yang mencurigakan.</li>
+      <li>Meminta password, PIN, atau kode OTP.</li>
+      <li>Pengirim menggunakan identitas yang tidak jelas.</li>
+    </ul>
+
+    <h2>4. Dampak Phishing</h2>
+    <p>Phishing dapat menyebabkan pencurian akun, kehilangan uang, penyalahgunaan identitas, hingga kebocoran data pribadi.</p>
+
+    <h2>5. Cara Pencegahan</h2>
+    <ul>
+      <li>Periksa alamat situs sebelum memasukkan informasi.</li>
+      <li>Jangan membagikan kode OTP kepada siapa pun.</li>
+      <li>Hindari membuka tautan dari pengirim tidak dikenal.</li>
+      <li>Gunakan autentikasi dua faktor.</li>
+    </ul>
+  `
+},
+{
+  id: "malware",
+  icon: "🦠",
+  title: "Malware",
+  description: "Pengertian, jenis malware, tanda perangkat terinfeksi, dan perlindungan.",
+  content: `
+    <h2>1. Pengertian Malware</h2>
+    <p>Malware merupakan perangkat lunak berbahaya yang dirancang untuk merusak sistem, mencuri data, mengganggu perangkat, atau memperoleh akses tanpa izin.</p>
+
+    <h2>2. Jenis-jenis Malware</h2>
+    <ul>
+      <li><b>Virus:</b> Program berbahaya yang dapat menyebar dengan menempel pada file.</li>
+      <li><b>Worm:</b> Malware yang dapat menyebar melalui jaringan.</li>
+      <li><b>Trojan:</b> Program yang menyamar sebagai aplikasi biasa.</li>
+      <li><b>Ransomware:</b> Malware yang mengunci atau mengenkripsi data dan meminta tebusan.</li>
+      <li><b>Spyware:</b> Program yang memantau aktivitas pengguna tanpa izin.</li>
+    </ul>
+
+    <h2>3. Tanda Perangkat Terinfeksi</h2>
+    <ul>
+      <li>Perangkat menjadi lambat secara tidak wajar.</li>
+      <li>Muncul iklan atau aplikasi yang tidak dikenal.</li>
+      <li>Penggunaan data meningkat tanpa alasan jelas.</li>
+      <li>File tidak dapat dibuka atau berubah.</li>
+    </ul>
+
+    <h2>4. Cara Pencegahan</h2>
+    <p>Unduh aplikasi dari sumber resmi, lakukan pembaruan sistem, gunakan perangkat lunak keamanan, dan jangan membuka lampiran mencurigakan.</p>
+  `
+},
+{
+  id: "data",
+  icon: "🪪",
+  title: "Pencurian Data Pribadi",
+  description: "Jenis data pribadi, metode pencurian, risiko, dan perlindungan.",
+  content: `
+    <h2>1. Pengertian Data Pribadi</h2>
+    <p>Data pribadi adalah informasi yang dapat digunakan untuk mengenali atau mengidentifikasi seseorang, baik secara langsung maupun tidak langsung.</p>
+
+    <h2>2. Contoh Data Pribadi</h2>
+    <ul>
+      <li>Nama lengkap dan tanggal lahir.</li>
+      <li>Nomor identitas dan alamat rumah.</li>
+      <li>Nomor telepon dan alamat email.</li>
+      <li>Informasi rekening dan kartu pembayaran.</li>
+      <li>Password, PIN, dan kode OTP.</li>
+    </ul>
+
+    <h2>3. Cara Data Dicuri</h2>
+    <p>Data dapat dicuri melalui phishing, aplikasi berbahaya, kebocoran data, jaringan tidak aman, atau manipulasi pengguna.</p>
+
+    <h2>4. Dampak Pencurian Data</h2>
+    <p>Penyalahgunaan identitas, pembobolan akun, penipuan atas nama korban, dan kerugian finansial.</p>
+
+    <h2>5. Cara Melindungi Data</h2>
+    <ul>
+      <li>Batasi informasi pribadi di media sosial.</li>
+      <li>Gunakan password yang berbeda untuk setiap akun.</li>
+      <li>Jangan membagikan OTP dan PIN.</li>
+      <li>Periksa izin aplikasi sebelum menginstalnya.</li>
+    </ul>
+  `
+},
+{
+  id: "scam",
+  icon: "💳",
+  title: "Penipuan Online",
+  description: "Modus transaksi palsu, ciri penipuan, dan tindakan pencegahan.",
+  content: `
+    <h2>1. Pengertian Penipuan Online</h2>
+    <p>Penipuan online adalah tindakan memperoleh uang atau informasi korban melalui internet dengan menggunakan informasi palsu atau manipulasi.</p>
+
+    <h2>2. Bentuk Penipuan Online</h2>
+    <ul>
+      <li>Penipuan jual beli di marketplace.</li>
+      <li>Hadiah atau undian palsu.</li>
+      <li>Investasi dengan keuntungan tidak masuk akal.</li>
+      <li>Lowongan pekerjaan palsu.</li>
+      <li>Permintaan transfer dengan mengatasnamakan orang lain.</li>
+    </ul>
+
+    <h2>3. Ciri-ciri Penipuan</h2>
+    <ul>
+      <li>Harga terlalu murah dan tidak masuk akal.</li>
+      <li>Meminta transfer di luar platform resmi.</li>
+      <li>Mendesak korban untuk segera membayar.</li>
+      <li>Identitas penjual sulit diverifikasi.</li>
+    </ul>
+
+    <h2>4. Cara Pencegahan</h2>
+    <p>Gunakan platform transaksi resmi, periksa ulasan penjual, hindari transfer langsung kepada pihak tidak dikenal, dan simpan bukti transaksi.</p>
+
+    <h2>5. Jika Menjadi Korban</h2>
+    <p>Segera hubungi penyedia layanan keuangan, amankan akun, simpan bukti komunikasi dan transaksi, serta laporkan kejadian kepada pihak berwenang.</p>
+  `
+},
+{
+  id: "password",
+  icon: "🔐",
+  title: "Keamanan Password",
+  description: "Cara membuat password kuat dan menjaga keamanan akun.",
+  content: `
+    <h2>1. Pengertian Password</h2>
+    <p>Password adalah kombinasi karakter yang digunakan untuk membuktikan identitas pengguna ketika mengakses akun atau sistem.</p>
+
+    <h2>2. Ciri Password yang Kuat</h2>
+    <ul>
+      <li>Memiliki panjang yang memadai.</li>
+      <li>Menggunakan kombinasi karakter.</li>
+      <li>Tidak mudah ditebak orang lain.</li>
+      <li>Berbeda untuk setiap akun penting.</li>
+      <li>Tidak menggunakan informasi pribadi yang mudah diketahui.</li>
+    </ul>
+
+    <h2>3. Autentikasi Dua Faktor (2FA)</h2>
+    <p>2FA adalah metode keamanan tambahan yang meminta verifikasi kedua selain password, misalnya melalui aplikasi autentikator atau kunci keamanan.</p>
+
+    <h2>4. Kesalahan yang Harus Dihindari</h2>
+    <ul>
+      <li>Menggunakan password yang sama di semua akun.</li>
+      <li>Membagikan password kepada orang lain.</li>
+      <li>Menyimpan password di tempat terbuka.</li>
+      <li>Menggunakan password yang terlalu sederhana.</li>
+    </ul>
+
+    <h2>5. Tips Keamanan</h2>
+    <p>Gunakan pengelola password tepercaya, aktifkan 2FA, dan segera ubah password jika terdapat indikasi akun telah diakses pihak lain.</p>
+  `
+},
+{
+  id: "social",
+  icon: "🧠",
+  title: "Social Engineering",
+  description: "Manipulasi psikologis, teknik umum, dan cara menghadapinya.",
+  content: `
+    <h2>1. Pengertian Social Engineering</h2>
+    <p>Social engineering adalah teknik manipulasi psikologis yang digunakan untuk membuat seseorang memberikan informasi rahasia atau melakukan tindakan yang merugikan dirinya sendiri.</p>
+
+    <h2>2. Contoh Social Engineering</h2>
+    <ul>
+      <li>Pelaku berpura-pura menjadi pegawai bank.</li>
+      <li>Pelaku mengaku sebagai petugas layanan pelanggan.</li>
+      <li>Pelaku mengirim pesan bantuan palsu.</li>
+      <li>Pelaku meminta kode OTP dengan alasan verifikasi.</li>
+    </ul>
+
+    <h2>3. Teknik Manipulasi</h2>
+    <ul>
+      <li><b>Urgency:</b> Membuat korban merasa harus bertindak cepat.</li>
+      <li><b>Fear:</b> Menakut-nakuti korban dengan ancaman.</li>
+      <li><b>Trust:</b> Berpura-pura sebagai pihak yang dipercaya.</li>
+      <li><b>Authority:</b> Mengaku sebagai orang yang memiliki wewenang.</li>
+    </ul>
+
+    <h2>4. Cara Menghindarinya</h2>
+    <p>Jangan langsung percaya pada identitas seseorang di internet. Verifikasi melalui saluran resmi dan jangan pernah membagikan password, PIN, atau kode OTP.</p>
+  `
+}
+];
+
+// ======================================
+// DATA KUIS 10 SOAL
+// ======================================
+
+const questions = [
+{
+  q: "Apa yang dimaksud dengan phishing?",
+  a: [
+    "Teknik mempercepat koneksi internet",
+    "Penipuan untuk mencuri informasi pribadi",
+    "Aplikasi untuk melindungi perangkat",
+    "Metode memperbaiki komputer"
+  ],
+  correct: 1,
+  explanation: "Phishing merupakan penipuan yang menyamar sebagai pihak terpercaya untuk mencuri informasi."
+},
+{
+  q: "Jika menerima pesan yang meminta kode OTP, apa yang harus dilakukan?",
+  a: [
+    "Langsung mengirimkan kode",
+    "Membagikan kode kepada teman",
+    "Tidak membagikan kode kepada siapa pun",
+    "Mengunggah kode ke media sosial"
+  ],
+  correct: 2,
+  explanation: "Kode OTP bersifat rahasia dan tidak boleh diberikan kepada orang lain."
+},
+{
+  q: "Malware yang mengunci atau mengenkripsi data korban dan meminta tebusan disebut...",
+  a: [
+    "Adware",
+    "Ransomware",
+    "Firewall",
+    "Browser"
+  ],
+  correct: 1,
+  explanation: "Ransomware mengunci atau mengenkripsi data dan meminta tebusan kepada korban."
+},
+{
+  q: "Manakah yang dapat menjadi tanda perangkat terkena malware?",
+  a: [
+    "Baterai selalu penuh",
+    "Muncul aplikasi dan iklan mencurigakan",
+    "Layar menjadi lebih terang",
+    "Internet selalu cepat"
+  ],
+  correct: 1,
+  explanation: "Aplikasi tidak dikenal, iklan mencurigakan, dan perangkat melambat dapat menjadi tanda infeksi malware."
+},
+{
+  q: "Manakah informasi yang tidak boleh dibagikan sembarangan?",
+  a: [
+    "Nama aplikasi",
+    "Warna favorit",
+    "Kode OTP dan PIN",
+    "Jenis perangkat"
+  ],
+  correct: 2,
+  explanation: "OTP dan PIN merupakan informasi rahasia yang dapat digunakan untuk mengakses akun."
+},
+{
+  q: "Seorang penjual marketplace meminta transfer langsung di luar platform. Apa tindakan terbaik?",
+  a: [
+    "Langsung transfer",
+    "Memberikan seluruh data pribadi",
+    "Menghindari transaksi dan memeriksa kredibilitas penjual",
+    "Mengirimkan kode OTP"
+  ],
+  correct: 2,
+  explanation: "Transaksi di luar platform resmi dapat meningkatkan risiko penipuan."
+},
+{
+  q: "Manakah contoh password yang lebih aman?",
+  a: [
+    "12345678",
+    "password123",
+    "Kombinasi panjang dan unik yang sulit ditebak",
+    "Tanggal lahir sendiri"
+  ],
+  correct: 2,
+  explanation: "Password yang panjang, unik, dan sulit ditebak lebih baik untuk melindungi akun."
+},
+{
+  q: "Apa tujuan autentikasi dua faktor (2FA)?",
+  a: [
+    "Menghapus seluruh data akun",
+    "Menambahkan verifikasi selain password",
+    "Membagikan password kepada orang lain",
+    "Mempercepat koneksi internet"
+  ],
+  correct: 1,
+  explanation: "2FA menambahkan lapisan verifikasi untuk meningkatkan keamanan akun."
+},
+{
+  q: "Pegawai bank palsu meminta password dan PIN melalui telepon. Ini termasuk contoh...",
+  a: [
+    "Social engineering",
+    "Pembaruan sistem",
+    "Backup data",
+    "Enkripsi file"
+  ],
+  correct: 0,
+  explanation: "Pelaku memanipulasi kepercayaan korban dengan berpura-pura menjadi pihak resmi."
+},
+{
+  q: "Jika terlanjur memasukkan password ke situs palsu, apa yang sebaiknya dilakukan?",
+  a: [
+    "Membiarkan akun tetap seperti biasa",
+    "Membagikan password kepada teman",
+    "Segera mengganti password melalui situs resmi dan mengamankan akun",
+    "Menghapus browser saja"
+  ],
+  correct: 2,
+  explanation: "Segera ubah password melalui layanan resmi, keluar dari sesi yang tidak dikenal, dan aktifkan 2FA."
+}
+];
+
+// ======================================
+// PENYIMPANAN PROGRESS
+// ======================================
+
+let state = JSON.parse(localStorage.getItem("cybersafeData")) || {
+  name: "",
+  completed: [],
+  bestScore: null,
+  lastScore: null
+};
+
+function saveState() {
+  localStorage.setItem("cybersafeData", JSON.stringify(state));
+}
+
+function getPercent() {
+  return Math.round((state.completed.length / materials.length) * 100);
+}
+
+// ======================================
+// NAVIGASI HALAMAN
+// ======================================
+
+const pageNames = {
+  dashboard: "Dashboard",
+  materi: "Materi Edukasi",
+  detailMateri: "Detail Materi",
+  tips: "Tips Keamanan",
+  kuis: "Kuis Cybersecurity",
+  progress: "Progress Belajar",
+  profil: "Profil Pengguna"
+};
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.page === page);
+  });
+
+  document.getElementById("pageHeading").textContent = pageNames[page];
+
+  if (page === "materi") renderMaterials();
+  if (page === "progress") renderProgress();
+  if (page === "profil") renderProfile();
+  if (page === "dashboard") renderDashboard();
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => showPage(btn.dataset.page));
+});
+
+// ======================================
+// TAMPILAN MATERI
+// ======================================
+
+function renderMaterials() {
+  const container = document.getElementById("topicList");
+
+  container.innerHTML = materials.map((item, index) => {
+    const done = state.completed.includes(item.id);
+
+    return `
+      <div class="topic-card ${done ? "completed" : ""}">
+        <div class="card-icon">${item.icon}</div>
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+        ${done ? '<span class="done-label">✓ Materi selesai dipelajari</span>' : ""}
+        <button onclick="openLesson(${index})">
+          ${done ? "Baca Kembali" : "Pelajari Materi"}
+        </button>
+      </div>
+    `;
+  }).join("");
+}
+
+function openLesson(index) {
+  const item = materials[index];
+  const done = state.completed.includes(item.id);
+
+  document.getElementById("lessonDetail").innerHTML = `
+    <div class="card-icon">${item.icon}</div>
+    <h1>${item.title}</h1>
+    ${item.content}
+
+    ${
+      done
+      ? '<p style="color:var(--green)">✓ Materi ini sudah selesai dipelajari.</p>'
+      : `<button class="primary-btn" onclick="completeLesson('${item.id}')">
+           Tandai Selesai Membaca ✓
+         </button>`
+    }
+
+    <br>
+    <button class="secondary-btn" onclick="showPage('materi')">
+      ← Kembali ke Materi
+    </button>
+  `;
+
+  showPage("detailMateri");
+}
+
+function completeLesson(id) {
+  if (!state.completed.includes(id)) {
+    state.completed.push(id);
+    saveState();
+  }
+
+  renderDashboard();
+  renderProgress();
+  renderMaterials();
+  renderProfile();
+
+  const index = materials.findIndex(item => item.id === id);
+  openLesson(index);
+}
+
+// ======================================
+// DASHBOARD
+// ======================================
+
+function renderDashboard() {
+  const percent = getPercent();
+
+  document.getElementById("dashboardPercent").textContent = percent + "%";
+  document.getElementById("dashboardBar").style.width = percent + "%";
+  document.getElementById("dashboardProgressText").textContent =
+    `${state.completed.length} dari ${materials.length} materi telah selesai dipelajari.`;
+
+  document.getElementById("topName").textContent = state.name || "Pengguna";
+}
+
+// ======================================
+// PROGRESS BELAJAR
+// ======================================
+
+function renderProgress() {
+  const percent = getPercent();
+
+  document.getElementById("progressPercent").textContent = percent + "%";
+  document.getElementById("progressBar").style.width = percent + "%";
+
+  document.getElementById("progressDescription").textContent =
+    `${state.completed.length} dari ${materials.length} materi selesai dipelajari.`;
+
+  document.getElementById("progressMaterials").innerHTML =
+    materials.map(item => {
+      const done = state.completed.includes(item.id);
+
+      return `
+        <div class="card">
+          <div class="card-icon">${item.icon}</div>
+          <h3>${item.title}</h3>
+          <p class="${done ? "done-label" : "empty"}">
+            ${done ? "✓ Selesai dipelajari" : "○ Belum dipelajari"}
+          </p>
+        </div>
+      `;
+    }).join("");
+
+  document.getElementById("bestScore").textContent =
+    state.bestScore === null ? "Belum ada" : state.bestScore + "/100";
+
+  document.getElementById("quizStatus").textContent =
+    state.lastScore === null
+    ? "Kamu belum menyelesaikan kuis."
+    : `Skor kuis terakhir: ${state.lastScore}/100`;
+}
+
+// ======================================
+// KUIS INTERAKTIF
+// ======================================
+
+let currentQuestion = 0;
+let quizScore = 0;
+let answered = false;
+
+function startQuiz() {
+  currentQuestion = 0;
+  quizScore = 0;
+  answered = false;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const container = document.getElementById("quizContainer");
+  const item = questions[currentQuestion];
+
+  container.innerHTML = `
+    <div class="quiz-meta">
+      <span>PERTANYAAN ${currentQuestion + 1}/${questions.length}</span>
+      <span>Progress ${Math.round(((currentQuestion + 1) / questions.length) * 100)}%</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" style="width:${((currentQuestion + 1) / questions.length) * 100}%"></div>
+    </div>
+
+    <h3 class="question">${item.q}</h3>
+
+    <div id="answers">
+      ${item.a.map((answer, index) => `
+        <button class="answer" onclick="selectAnswer(${index})">
+          ${String.fromCharCode(65 + index)}. ${answer}
+        </button>
+      `).join("")}
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+    <button class="primary-btn" id="nextQuestion" style="display:none" onclick="nextQuestion()">
+      ${currentQuestion === questions.length - 1 ? "Lihat Hasil" : "Pertanyaan Berikutnya →"}
+    </button>
+  `;
+}
+
+function selectAnswer(selected) {
+  if (answered) return;
+
+  answered = true;
+
+  const item = questions[currentQuestion];
+  const buttons = document.querySelectorAll(".answer");
+  const feedback = document.getElementById("feedback");
+
+  buttons.forEach((button, index) => {
+    button.disabled = true;
+
+    if (index === item.correct) {
+      button.classList.add("correct");
+    }
+
+    if (index === selected && selected !== item.correct) {
+      button.classList.add("wrong");
+    }
+  });
+
+  if (selected === item.correct) {
+    quizScore++;
+    feedback.innerHTML =
+      `<span style="color:var(--green)">✓ Jawaban benar!</span><br>${item.explanation}`;
+  } else {
+    feedback.innerHTML =
+      `<span style="color:var(--red)">✕ Jawaban belum tepat.</span><br>${item.explanation}`;
+  }
+
+  document.getElementById("nextQuestion").style.display = "inline-block";
+}
+
+function nextQuestion() {
+  if (!answered) return;
+
+  currentQuestion++;
+  answered = false;
+
+  if (currentQuestion < questions.length) {
+    renderQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  const finalScore = quizScore * 10;
+
+  state.lastScore = finalScore;
+
+  if (state.bestScore === null || finalScore > state.bestScore) {
+    state.bestScore = finalScore;
+  }
+
+  saveState();
+
+  document.getElementById("quizContainer").innerHTML = `
+    <div class="result">
+      <div class="card-icon">🏆</div>
+      <h2>Kuis Selesai!</h2>
+      <p>Kamu telah menyelesaikan 10 pertanyaan Cybersecurity.</p>
+
+      <div class="score">${finalScore}/100</div>
+
+      <p>Jawaban benar: ${quizScore} dari ${questions.length} soal.</p>
+
+      <p style="margin-top:15px;color:var(--muted)">
+        ${
+          finalScore >= 80
+          ? "Hebat! Kamu sudah memahami dasar keamanan siber."
+          : finalScore >= 60
+          ? "Bagus! Terus tingkatkan pemahamanmu."
+          : "Jangan menyerah. Pelajari kembali materi dan coba lagi."
+        }
+      </p>
+
+      <button class="primary-btn" onclick="startQuiz()">Ulangi Kuis</button>
+      <br>
+      <button class="secondary-btn" onclick="showPage('progress')">Lihat Progress Belajar</button>
+    </div>
+  `;
+
+  renderProgress();
+  renderProfile();
+}
+
+// ======================================
+// PROFIL PENGGUNA
+// ======================================
+
+function saveName() {
+  const input = document.getElementById("nameInput");
+  const name = input.value.trim();
+
+  if (!name) {
+    alert("Silakan masukkan nama terlebih dahulu.");
+    return;
+  }
+
+  state.name = name;
+  saveState();
+
+  renderDashboard();
+  renderProfile();
+
+  alert("Nama pengguna berhasil disimpan.");
+}
+
+function renderProfile() {
+  document.getElementById("nameInput").value = state.name || "";
+  document.getElementById("profileMaterials").textContent =
+    `${state.completed.length}/${materials.length}`;
+
+  document.getElementById("profileScore").textContent =
+    state.bestScore === null ? "—" : state.bestScore + "/100";
+
+  document.getElementById("topName").textContent = state.name || "Pengguna";
+}
+
+// ======================================
+// INISIALISASI APLIKASI
+// ======================================
+
+function initializeApp() {
+  renderMaterials();
+  renderDashboard();
+  renderProgress();
+  renderProfile();
+  startQuiz();
+}
+
+initializeApp();
+</script>
+
+</body>
+</html>
